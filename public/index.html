@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Candidate Registration</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 420px; margin: 40px auto; padding: 0 16px; }
+    label { display: block; margin-top: 12px; }
+    input, button { width: 100%; box-sizing: border-box; padding: 8px; margin-top: 4px; }
+    button { margin-top: 20px; cursor: pointer; }
+    #result { margin-top: 16px; white-space: pre-line; }
+  </style>
+</head>
+<body>
+  <h2>Candidate Registration</h2>
+  <form id="form">
+    <label>Full name <input name="fullName" required></label>
+    <label>Email <input name="email" type="email" required></label>
+    <label>Phone <input name="phone" pattern="\d{10}" title="10 digits" required></label>
+    <label>Date of birth <input name="dob" type="date" required></label>
+    <label>Qualification <input name="qualification" required></label>
+    <label>Position applied for <input name="position" required></label>
+    <button>Register</button>
+  </form>
+  <p id="result"></p>
+
+  <script>
+    const form = document.getElementById('form');
+    const result = document.getElementById('result');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const res = await fetch('/api/candidates', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(form)))
+        });
+        const data = await res.json();
+        if (data.success) {
+          result.textContent = `${data.message}\nYour registration number: ${data.registrationNo}`;
+          form.reset();
+        } else {
+          result.textContent = data.errors ? Object.values(data.errors).join('\n') : data.message;
+        }
+      } catch {
+        result.textContent = 'Could not reach the server. Please try again.';
+      }
+    });
+  </script>
+</body>
+</html>

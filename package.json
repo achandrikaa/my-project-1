@@ -1,0 +1,12 @@
+{
+  "name": "candidate-registration",
+  "version": "1.0.0",
+  "description": "Candidate registration backend with Express and SQLite",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": { "node": ">=22.13" },
+  "dependencies": { "express": "^5.1.0" }
+}
